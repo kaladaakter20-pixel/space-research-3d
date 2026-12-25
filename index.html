@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+<title>Space Research 3D</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#030817;
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
+}
+header{
+ padding:20px;
+ background:#08142b;
+ border-bottom:1px solid #168aff;
+}
+h1{color:#62caff;font-size:28px}
+main{padding:20px}
+.space{
+ min-height:340px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:radial-gradient(
+ ellipse,#102b50,#030817 70%);
+}
+.planet{
+ width:210px;
+ height:210px;
+ border-radius:50%;
+ background-color:#1268b5;
+ background-image:
+ url('https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg');
+ background-size:auto 100%;
+ box-shadow:
+ inset -35px -20px 45px #000,
+ inset 8px 8px 20px #8adfff,
+ 0 0 35px #168aff;
+ animation:rotate 18s linear infinite;
+}
+@keyframes rotate{
+ from{background-position:0 center}
+ to{background-position:420px center}
+}
+button{
+ background:#102c50;
+ color:white;
+ border:1px solid #398aff;
+ border-radius:12px;
+ padding:12px;
+ margin:5px;
+ font-size:16px;
+}
+.info{
+ background:#0c1930;
+ border-radius:16px;
+ padding:18px;
+ margin:15px 0;
+}
+footer{
+ color:#9eb5d0;
+ padding:20px;
+}
+</style>
+</head>
+
+<body>
+<header>
+<h1>Space Research 3D</h1>
+<p>Explore the Universe</p>
+</header>
+
+<main>
+<div class="space">
+<div class="planet" id="planet"></div>
+</div>
+
+<h2 id="name">Earth</h2>
+
+<button onclick="show(0)">Earth</button>
+<button onclick="show(1)">Mars</button>
+<button onclick="show(2)">Jupiter</button>
+<button onclick="show(3)">Sun</button>
+
+<div class="info">
+<h2>Research Information</h2>
+<p id="description">
+Earth is the third planet from the Sun.
+</p>
+</div>
+</main>
+
+<footer>Space Research 3D</footer>
+
+<script>
+const planets=[
+{
+name:"Earth",
+color:"#1268b5",
+info:"Earth is the third planet from the Sun."
+},
+{
+name:"Mars",
+color:"#b94d29",
+info:"Mars is known as the Red Planet."
+},
+{
+name:"Jupiter",
+color:"#c39468",
+info:"Jupiter is the largest planet in our solar system."
+},
+{
+name:"Sun",
+color:"#ffae00",
+info:"The Sun is the star at the center of our solar system."
+}
+];
+
+function show(i){
+const p=planets[i];
+const globe=document.getElementById("planet");
+
+document.getElementById("name").textContent=p.name;
+document.getElementById("description").textContent=p.info;
+
+globe.style.backgroundColor=p.color;
+globe.style.backgroundImage=i===0
+?"url('https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg')"
+:"none";
+
+globe.style.boxShadow=
+"inset -35px -20px 45px #000, 0 0 30px "+p.color;
+}
+</script>
+</body>
+</html>
